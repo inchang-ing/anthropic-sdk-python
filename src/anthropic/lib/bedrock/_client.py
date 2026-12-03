@@ -44,7 +44,9 @@ def _prepare_options(input_options: FinalRequestOptions, custom_headers: Mapping
     if is_dict(options.json_data):
         options.json_data.setdefault("anthropic_version", ANTHROPIC_API_VERSION)
 
-        betas = build_headers(custom_headers, options.headers if is_given(options.headers) else {})[0].get("anthropic-beta")
+        betas = build_headers(custom_headers, options.headers if is_given(options.headers) else {})[0].get(
+            "anthropic-beta"
+        )
         if betas:
             options.json_data.setdefault("anthropic_beta", betas.split(","))
 
